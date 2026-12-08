@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src blob:; base-uri 'none'; form-action 'none'">
+  <title>FOP Design PC</title>
+  <link rel="stylesheet" href="estilo.css">
+  <script defer src="interface.bundle.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="topo">
+      <span class="marca" aria-hidden="true"></span>
+      <div><h1>FOP Design PC</h1><p>Rotulagem nutricional frontal</p></div>
+    </header>
+    <div class="grade">
+      <form class="painel" novalidate>
+        <fieldset>
+          <legend>Painel principal</legend>
+          <p class="ajuda">Informe as dimensões da face frontal impressa.</p>
+          <div class="medidas">
+            <label>Largura <span><input id="largura" inputmode="decimal" placeholder="10,0" autocomplete="off"> cm</span></label>
+            <label>Altura <span><input id="altura" inputmode="decimal" placeholder="15,0" autocomplete="off"> cm</span></label>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Nutrientes com alto teor</legend>
+          <div class="nutrientes">
+            <button type="button" data-nutriente="A" aria-pressed="false">Açúcares adicionados</button>
+            <button type="button" data-nutriente="G" aria-pressed="false">Gorduras saturadas</button>
+            <button type="button" data-nutriente="S" aria-pressed="false">Sódio</button>
+          </div>
+        </fieldset>
+        <fieldset>
+          <legend>Formato</legend>
+          <div class="formatos">
+            <label><input type="radio" name="formato" value="horizontal" checked> Horizontal</label>
+            <label><input type="radio" name="formato" value="vertical"> Vertical</label>
+          </div>
+        </fieldset>
+        <button type="submit" id="salvar" disabled>Salvar SVG</button>
+        <p class="ajuda" id="exportacao" role="status"></p>
+      </form>
+      <section class="painel direita" aria-labelledby="titulo-previa">
+        <div class="previa-topo">
+          <h2 id="titulo-previa">Prévia da lupa</h2>
+          <span class="tipo">SVG vetorial</span>
+        </div>
+        <div class="prancheta">
+          <img id="previa" hidden alt="">
+          <p id="aviso" role="status">Digite as medidas e selecione os nutrientes.</p>
+        </div>
+        <dl class="dados">
+          <div><dt>Área do painel</dt><dd id="area">—</dd></div>
+          <div><dt>Tamanho do SVG</dt><dd id="dimensoes">—</dd></div>
+          <div><dt>Ocupação da lupa</dt><dd id="ocupacao">—</dd></div>
+        </dl>
+      </section>
+    </div>
+    <footer>RDC 429/2020 e IN 75/2020 · Anexos XVII e XVIII</footer>
+  </main>
+</body>
+</html>

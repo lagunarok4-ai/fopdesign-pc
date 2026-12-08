@@ -1,0 +1,58 @@
+:root {
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #192239;
+  background: #f3f4f7;
+  font-synthesis: none;
+  --borda: #dbe1eb;
+  --muted: #4e5c74;
+  --primaria: #3646ad;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.app { max-width: 1100px; margin: auto; padding: 32px; }
+.topo { display: flex; gap: 15px; align-items: center; margin-bottom: 28px; }
+.marca { width: 49px; height: 49px; position: relative; border-radius: 13px; background: var(--primaria); }
+.marca::before { content: ""; position: absolute; inset: 11px 16px 16px 11px; border: 3px solid white; border-radius: 50%; }
+.marca::after { content: ""; position: absolute; width: 13px; height: 3px; background: white; top: 32px; left: 27px; transform: rotate(45deg); border-radius: 3px; }
+h1 { font-size: 27px; font-weight: 720; margin: 0; line-height: 1.15; }
+.topo p { margin: 4px 0 0; color: var(--muted); }
+.grade { display: grid; grid-template-columns: minmax(270px, .85fr) minmax(0, 1.25fr); gap: 18px; }
+.painel { background: #fff; border: 1px solid var(--borda); border-radius: 17px; padding: 23px; min-width: 0; }
+fieldset { border: 0; padding: 0; margin: 0 0 20px; min-width: 0; }
+legend, h2 { font-size: 16px; font-weight: 700; padding: 0; margin: 0; }
+.ajuda { color: var(--muted); font-size: 13px; margin: 5px 0 13px; }
+.medidas { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.medidas label { font-weight: 600; font-size: 13px; }
+.medidas span { display: flex; align-items: center; gap: 8px; padding: 0 9px; margin-top: 5px; border: 1px solid var(--borda); border-radius: 8px; color: var(--muted); }
+.medidas span:focus-within { outline: 2px solid var(--primaria); outline-offset: 1px; }
+.medidas input { font: inherit; font-size: 15px; border: 0; outline: 0; min-width: 0; width: 100%; height: 40px; color: #192239; }
+.nutrientes { display: grid; gap: 7px; margin-top: 9px; }
+button { cursor: pointer; font: inherit; font-weight: 650; }
+.nutrientes button { display: flex; align-items: center; gap: 10px; background: #fff; color: #192239; text-align: left; border: 1px solid var(--borda); border-radius: 8px; padding: 9px 12px; min-height: 40px; }
+.nutrientes button::before { content: ""; width: 16px; height: 16px; border: 1px solid #77839c; border-radius: 4px; }
+.nutrientes button[aria-pressed="true"] { color: #273597; border-color: #7782cf; background: #eef0ff; }
+.nutrientes button[aria-pressed="true"]::before { content: "✓"; border-color: var(--primaria); background: var(--primaria); color: white; text-align: center; font-size: 12px; }
+.formatos { display: flex; gap: 12px; margin-top: 8px; }
+.formatos label { display: flex; align-items: center; font-size: 14px; gap: 4px; }
+input[type="radio"] { accent-color: var(--primaria); }
+#salvar { width: 100%; height: 44px; border: 0; border-radius: 8px; background: var(--primaria); color: white; }
+#salvar:disabled { color: #505d76; background: #e7ebf3; cursor: default; }
+#exportacao { margin: 8px 0 0; }
+#exportacao:empty { display: none; }
+.direita { display: flex; flex-direction: column; gap: 15px; }
+.previa-topo { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.tipo { color: var(--muted); font-size: 12px; }
+.prancheta { display: grid; place-items: center; flex: 1; min-height: 255px; padding: 22px; border-radius: 11px; background-color: #f0f2f6; background-image: radial-gradient(#c5ccda .8px, transparent .8px); background-size: 12px 12px; }
+.prancheta img { width: 100%; height: 245px; object-fit: contain; }
+.prancheta p { max-width: 30ch; margin: 0; text-align: center; color: #39475f; font-size: 14px; line-height: 1.5; }
+.dados { display: grid; grid-template-columns: repeat(3, 1fr); gap: 9px; margin: 0; }
+.dados div { padding-top: 10px; border-top: 1px solid var(--borda); }
+dt { font-size: 12px; color: var(--muted); }
+dd { font-size: 14px; margin: 3px 0 0; font-weight: 650; font-variant-numeric: tabular-nums; }
+footer { margin-top: 17px; font-size: 12px; color: var(--muted); }
+:focus-visible { outline: 2px solid var(--primaria); outline-offset: 2px; }
+@media (max-width: 720px) {
+  .app { padding: 20px; }
+  .painel { padding: 16px; }
+}
+@media (max-width: 580px) { .grade { grid-template-columns: 1fr; } }

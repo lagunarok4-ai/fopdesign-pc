@@ -1,0 +1,8 @@
+{
+  "name": "fopdesign-pc",
+  "version": "1.1.0",
+  "description": "Gerador de rotulagem nutricional frontal",
+  "main": "main.cjs",
+  "type": "module",
+  "private": true
+}
